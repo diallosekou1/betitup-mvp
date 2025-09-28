@@ -64,9 +64,9 @@ const ChartModule = ({ asset, scoreData }) => {
           <div className="flex items-center justify-between mb-4">
             <h4 className="text-white font-medium">Price Action</h4>
             <div className="flex items-center space-x-4 text-sm">
-              <span className="text-gray-400">Current: 
-                <span className="text-white font-bold ml-1" data-testid="current-price">
-                  ${asset.price.toLocaleString()}
+              <span className="text-gray-400">RSI: 
+                <span className="text-white font-bold ml-1" data-testid="current-rsi">
+                  {asset.rsi.toFixed(1)}
                 </span>
               </span>
             </div>
