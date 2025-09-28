@@ -4,6 +4,9 @@ import mockAssets from "./data/mockAssets.json";
 import { useScoreEngine } from "./hooks/useScoreEngine";
 import ScoreCard from "./components/ScoreCard";
 import ScannerTab from "./components/ScannerTab";
+import ChartModule from "./components/ChartModule";
+import SentimentOverlay from "./components/SentimentOverlay";
+import TradePanel from "./components/TradePanel";
 
 function App() {
   const [selectedAsset, setSelectedAsset] = useState(null);
