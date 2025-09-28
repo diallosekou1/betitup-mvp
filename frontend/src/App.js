@@ -211,7 +211,7 @@ function App() {
 
                   {/* Forensics View */}
                   {activeView === 'forensics' && (
-                    <TradePanel asset={selectedAsset} scoreData={scoreData} />
+                    <ForensicsPanel asset={selectedAsset} scoreData={scoreData} />
                   )}
                 </>
               ) : (
