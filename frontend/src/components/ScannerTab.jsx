@@ -58,8 +58,6 @@ const ScannerTab = ({ assets, onAssetSelect, selectedAsset }) => {
 };
 
 const AssetRow = ({ asset, isSelected, onClick }) => {
-  const changeColor = asset.change >= 0 ? 'text-green-400' : 'text-red-400';
-  const changeIcon = asset.change >= 0 ? '↗' : '↘';
   
   return (
     <button
