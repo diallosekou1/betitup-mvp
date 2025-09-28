@@ -84,11 +84,11 @@ const AssetRow = ({ asset, isSelected, onClick }) => {
         </div>
         
         <div className="text-right">
-          <p className="font-bold text-white" data-testid={`row-price-${asset.id}`}>
-            ${typeof asset.price === 'string' ? asset.price : asset.price.toLocaleString()}
+          <p className="font-bold text-white" data-testid={`row-volatility-${asset.id}`}>
+            Vol: {asset.volatility.toFixed(2)}
           </p>
-          <p className={`text-sm font-medium ${changeColor}`} data-testid={`row-change-${asset.id}`}>
-            {changeIcon} {asset.change >= 0 ? '+' : ''}{asset.change.toFixed(2)} ({asset.changePercent >= 0 ? '+' : ''}{asset.changePercent.toFixed(2)}%)
+          <p className={`text-sm font-medium ${asset.sentiment === 'bullish' ? 'text-green-400' : asset.sentiment === 'bearish' ? 'text-red-400' : 'text-yellow-400'}`} data-testid={`row-sentiment-${asset.id}`}>
+            {asset.sentiment.charAt(0).toUpperCase() + asset.sentiment.slice(1)}
           </p>
         </div>
       </div>
