@@ -7,6 +7,7 @@ import ScannerTab from "./components/ScannerTab";
 import ChartModule from "./components/ChartModule";
 import SentimentOverlay from "./components/SentimentOverlay";
 import TradePanel from "./components/TradePanel";
+import LoadingSpinner from "./components/LoadingSpinner";
 
 function App() {
   const [selectedAsset, setSelectedAsset] = useState(null);
