@@ -76,16 +76,16 @@ const ChartModule = ({ asset, scoreData }) => {
           <div className="h-48 bg-gray-800 rounded-lg p-4 relative overflow-hidden">
             <PriceChart data={chartData} asset={asset} />
             
-            {/* SMA Overlays */}
+            {/* Technical Overlays */}
             {activeOverlays.sma && (
               <div className="absolute top-2 left-2 space-y-1">
                 <div className="flex items-center space-x-2">
                   <div className="w-2 h-0.5 bg-blue-400"></div>
-                  <span className="text-xs text-blue-400">SMA 50: ${asset.sma50.toLocaleString()}</span>
+                  <span className="text-xs text-blue-400">RSI: {asset.rsi.toFixed(1)}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <div className="w-2 h-0.5 bg-purple-400"></div>
-                  <span className="text-xs text-purple-400">SMA 200: ${asset.sma200.toLocaleString()}</span>
+                  <span className="text-xs text-purple-400">MACD: {asset.macd.toFixed(2)}</span>
                 </div>
               </div>
             )}
