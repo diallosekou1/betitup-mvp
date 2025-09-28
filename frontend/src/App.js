@@ -132,23 +132,23 @@ function App() {
                     <div className="space-y-6">
                       <ScoreCard asset={selectedAsset} scoreData={scoreData} />
                       
-                      {/* Asset Metadata */}
+                      {/* Asset Metrics */}
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
-                          <p className="text-gray-400 text-sm mb-1">Risk Profile</p>
-                          <p className="text-xl font-bold text-white" data-testid="risk-profile">
-                            {selectedAsset.metadata?.risk_profile || 'Unknown'}
+                          <p className="text-gray-400 text-sm mb-1">RSI Index</p>
+                          <p className="text-xl font-bold text-white" data-testid="rsi-value">
+                            {selectedAsset.rsi.toFixed(1)}
                           </p>
                         </div>
                         <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
-                          <p className="text-gray-400 text-sm mb-1">Asset Type</p>
-                          <p className="text-xl font-bold text-white" data-testid="asset-type">
-                            {selectedAsset.metadata?.type || 'Generic'}
+                          <p className="text-gray-400 text-sm mb-1">MACD Signal</p>
+                          <p className="text-xl font-bold text-white" data-testid="macd-value">
+                            {selectedAsset.macd.toFixed(2)}
                           </p>
                         </div>
                         <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
                           <p className="text-gray-400 text-sm mb-1">Volume Index</p>
-                          <p className="text-xl font-bold text-white" data-testid="volume-index">
+                          <p className="text-xl font-bold text-white" data-testid="volume-value">
                             {(selectedAsset.volume / 1000).toFixed(1)}K
                           </p>
                         </div>
