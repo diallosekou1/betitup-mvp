@@ -176,9 +176,9 @@ const ChartModule = ({ asset, scoreData }) => {
           <h4 className="text-white font-medium mb-3">Technical Summary</h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
             <div className="text-center">
-              <p className="text-gray-400 mb-1">Trend</p>
-              <p className={`font-bold ${asset.price > asset.sma50 ? 'text-green-400' : 'text-red-400'}`}>
-                {asset.price > asset.sma50 ? 'Bullish' : 'Bearish'}
+              <p className="text-gray-400 mb-1">Sentiment</p>
+              <p className={`font-bold ${asset.sentiment === 'bullish' ? 'text-green-400' : asset.sentiment === 'bearish' ? 'text-red-400' : 'text-yellow-400'}`}>
+                {asset.sentiment.charAt(0).toUpperCase() + asset.sentiment.slice(1)}
               </p>
             </div>
             <div className="text-center">
