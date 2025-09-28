@@ -37,16 +37,7 @@ function App() {
   };
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
-        <div className="text-center" data-testid="loading-screen">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-yellow-400 mx-auto mb-4"></div>
-          <h2 className="text-2xl font-bold text-white mb-2">BetItUp</h2>
-          <p className="text-gray-400">Bet Smarter. Win Bigger.</p>
-          <p className="text-sm text-gray-500 mt-2">Loading market analysis...</p>
-        </div>
-      </div>
-    );
+    return <LoadingSpinner message="Initializing BetItUp analysis engine..." />;
   }
 
   return (
