@@ -229,10 +229,10 @@ const PriceChart = ({ data, asset }) => {
         ))}
       </div>
       
-      {/* Current price line */}
+      {/* Current RSI line */}
       <div className="absolute right-0 top-1/2 transform -translate-y-1/2 border-r-2 border-yellow-400 h-full opacity-50">
         <div className="absolute right-1 top-0 bg-yellow-400 text-gray-900 px-2 py-1 rounded text-xs font-bold">
-          ${asset.price.toLocaleString()}
+          RSI: {asset.rsi.toFixed(1)}
         </div>
       </div>
     </div>
