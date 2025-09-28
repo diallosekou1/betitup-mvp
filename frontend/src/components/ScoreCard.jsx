@@ -27,11 +27,11 @@ const ScoreCard = ({ asset, scoreData }) => {
           </p>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold text-white" data-testid={`asset-price-${asset.id}`}>
-            ${asset.price.toLocaleString()}
+          <p className="text-2xl font-bold text-white" data-testid={`asset-score-${asset.id}`}>
+            Score: {scoreData?.score || 'N/A'}
           </p>
-          <p className={`text-sm font-medium ${changeColor}`} data-testid={`asset-change-${asset.id}`}>
-            {changeIcon} {asset.change >= 0 ? '+' : ''}{asset.change.toFixed(2)} ({asset.changePercent >= 0 ? '+' : ''}{asset.changePercent.toFixed(2)}%)
+          <p className={`text-sm font-medium ${scoreData?.ratingColor || 'text-gray-400'}`} data-testid={`asset-rating-${asset.id}`}>
+            {scoreData?.rating || 'Analyzing...'}
           </p>
         </div>
       </div>
