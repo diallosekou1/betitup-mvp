@@ -17,9 +17,9 @@ function App() {
 
   const viewOptions = [
     { id: 'dashboard', name: 'Dashboard', icon: '📊' },
-    { id: 'charts', name: 'Charts', icon: '📈' },
+    { id: 'charts', name: 'Analytics', icon: '📈' },
     { id: 'sentiment', name: 'Sentiment', icon: '🎯' },
-    { id: 'trading', name: 'Trading', icon: '⚡' }
+    { id: 'forensics', name: 'Forensics', icon: '🔬' }
   ];
 
   useEffect(() => {
@@ -37,7 +37,7 @@ function App() {
   };
 
   if (isLoading) {
-    return <LoadingSpinner message="Initializing BetItUp analysis engine..." />;
+    return <LoadingSpinner message="Initializing BetItUp forensic analysis engine..." />;
   }
 
   return (
@@ -56,12 +56,12 @@ function App() {
           </div>
           
           <div className="flex items-center space-x-4">
-            <div className="px-3 py-1 bg-green-900 text-green-300 rounded-full text-sm font-medium" data-testid="market-status">
-              ● Markets Open
+            <div className="px-3 py-1 bg-blue-900 text-blue-300 rounded-full text-sm font-medium" data-testid="system-status">
+              ● Analysis Engine Active
             </div>
             <div className="text-right">
-              <p className="text-sm text-gray-400">Analysis Mode</p>
-              <p className="text-xs text-yellow-400 font-medium">No Trading • Research Only</p>
+              <p className="text-sm text-gray-400">Forensic Mode</p>
+              <p className="text-xs text-yellow-400 font-medium">Modular Asset Scoring Engine</p>
             </div>
           </div>
         </div>
@@ -75,7 +75,7 @@ function App() {
           <div className="lg:col-span-1">
             <div className="mb-6">
               <h2 className="text-xl font-bold text-white mb-2" data-testid="scanner-title">Asset Scanner</h2>
-              <p className="text-gray-400 text-sm">Select an asset to analyze</p>
+              <p className="text-gray-400 text-sm">Select an asset for forensic analysis</p>
             </div>
             <ScannerTab
               assets={mockAssets}
@@ -95,10 +95,10 @@ function App() {
                     {selectedAsset && <span className="text-gray-400 ml-2">• {selectedAsset.name}</span>}
                   </h2>
                   <p className="text-gray-400 text-sm">
-                    {activeView === 'dashboard' && 'Comprehensive asset analysis and scoring'}
-                    {activeView === 'charts' && 'Technical indicators and price analysis'}
-                    {activeView === 'sentiment' && 'Market sentiment and social analysis'}
-                    {activeView === 'trading' && 'Trading information and analysis summary'}
+                    {activeView === 'dashboard' && 'Comprehensive asset scoring and risk assessment'}
+                    {activeView === 'charts' && 'Technical overlay analysis and pattern recognition'}
+                    {activeView === 'sentiment' && 'Sentiment analysis and behavioral indicators'}
+                    {activeView === 'forensics' && 'Deep forensic analysis and modular scoring breakdown'}
                   </p>
                 </div>
               </div>
@@ -132,24 +132,24 @@ function App() {
                     <div className="space-y-6">
                       <ScoreCard asset={selectedAsset} scoreData={scoreData} />
                       
-                      {/* Quick Stats */}
+                      {/* Asset Metadata */}
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
-                          <p className="text-gray-400 text-sm mb-1">SMA 50</p>
-                          <p className="text-xl font-bold text-white" data-testid="sma50-value">
-                            ${selectedAsset.sma50.toLocaleString()}
+                          <p className="text-gray-400 text-sm mb-1">Risk Profile</p>
+                          <p className="text-xl font-bold text-white" data-testid="risk-profile">
+                            {selectedAsset.metadata?.risk_profile || 'Unknown'}
                           </p>
                         </div>
                         <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
-                          <p className="text-gray-400 text-sm mb-1">SMA 200</p>
-                          <p className="text-xl font-bold text-white" data-testid="sma200-value">
-                            ${selectedAsset.sma200.toLocaleString()}
+                          <p className="text-gray-400 text-sm mb-1">Asset Type</p>
+                          <p className="text-xl font-bold text-white" data-testid="asset-type">
+                            {selectedAsset.metadata?.type || 'Generic'}
                           </p>
                         </div>
                         <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
-                          <p className="text-gray-400 text-sm mb-1">24h Volume</p>
-                          <p className="text-xl font-bold text-white" data-testid="volume-value">
-                            {(selectedAsset.volume / 1000000).toFixed(1)}M
+                          <p className="text-gray-400 text-sm mb-1">Volume Index</p>
+                          <p className="text-xl font-bold text-white" data-testid="volume-index">
+                            {(selectedAsset.volume / 1000).toFixed(1)}K
                           </p>
                         </div>
                         <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
@@ -160,29 +160,46 @@ function App() {
                         </div>
                       </div>
 
-                      {/* News Section */}
+                      {/* Analysis Summary */}
                       <div className="bg-gray-900 border border-gray-700 rounded-lg p-6">
-                        <h3 className="text-lg font-bold text-white mb-4" data-testid="news-title">
-                          Recent Headlines
+                        <h3 className="text-lg font-bold text-white mb-4" data-testid="analysis-summary-title">
+                          Modular Analysis Overview
                         </h3>
-                        <div className="space-y-3">
-                          {selectedAsset.news.map((headline, index) => (
-                            <div key={index} className="flex items-start space-x-3 p-3 bg-gray-800 rounded-lg">
-                              <div className={`w-2 h-2 rounded-full mt-2 ${
-                                selectedAsset.sentiment === 'bullish' ? 'bg-green-400' : 
-                                selectedAsset.sentiment === 'bearish' ? 'bg-red-400' : 'bg-yellow-400'
-                              }`}></div>
-                              <p className="text-gray-300 text-sm flex-1" data-testid={`news-item-${index}`}>
-                                {headline}
-                              </p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-400">Volatility Score</span>
+                              <span className="text-white font-bold">{scoreData.breakdown.volatility}/3</span>
                             </div>
-                          ))}
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-400">Volume Score</span>
+                              <span className="text-white font-bold">{scoreData.breakdown.volume}/3</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-400">Sentiment Score</span>
+                              <span className="text-white font-bold">{scoreData.breakdown.sentiment}/3</span>
+                            </div>
+                          </div>
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-400">RSI Score</span>
+                              <span className="text-white font-bold">{scoreData.breakdown.rsi}/3</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-400">MACD Score</span>
+                              <span className="text-white font-bold">{scoreData.breakdown.macd}/3</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-gray-400">Momentum Score</span>
+                              <span className="text-white font-bold">{scoreData.breakdown.momentum}/3</span>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
                   )}
 
-                  {/* Charts View */}
+                  {/* Analytics View */}
                   {activeView === 'charts' && (
                     <ChartModule asset={selectedAsset} scoreData={scoreData} />
                   )}
@@ -192,18 +209,18 @@ function App() {
                     <SentimentOverlay asset={selectedAsset} />
                   )}
 
-                  {/* Trading View */}
-                  {activeView === 'trading' && (
+                  {/* Forensics View */}
+                  {activeView === 'forensics' && (
                     <TradePanel asset={selectedAsset} scoreData={scoreData} />
                   )}
                 </>
               ) : (
                 <div className="text-center py-12">
                   <div className="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl">📊</span>
+                    <span className="text-2xl">🔬</span>
                   </div>
-                  <p className="text-gray-400 text-lg mb-2">Select an asset to begin analysis</p>
-                  <p className="text-gray-500 text-sm">Choose from stocks, crypto, or forex in the scanner</p>
+                  <p className="text-gray-400 text-lg mb-2">Select an asset to begin forensic analysis</p>
+                  <p className="text-gray-500 text-sm">Choose from available assets in the scanner</p>
                 </div>
               )}
             </div>
@@ -215,10 +232,10 @@ function App() {
       <footer className="bg-gray-900 border-t border-gray-800 px-6 py-4 mt-12">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-gray-400 text-sm">
-            BetItUp Analysis Platform • Research Only • No Trading Functionality
+            BetItUp Forensic Analysis Platform • Modular Asset Scoring Engine • No Execution Logic
           </p>
           <p className="text-xs text-gray-500 mt-1">
-            Data is simulated for demonstration purposes
+            Sandboxed analysis for research and forensic purposes only
           </p>
         </div>
       </footer>
