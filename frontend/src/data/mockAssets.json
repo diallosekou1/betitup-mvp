@@ -1,0 +1,191 @@
+[
+  {
+    "id": "AAPL",
+    "name": "Apple Inc.",
+    "symbol": "AAPL",
+    "category": "stocks",
+    "price": 185.25,
+    "change": 2.45,
+    "changePercent": 1.34,
+    "volume": 45678900,
+    "volatility": 0.42,
+    "sentiment": "bullish",
+    "rsi": 68.5,
+    "macd": 1.23,
+    "sma50": 180.15,
+    "sma200": 175.80,
+    "news": [
+      "Apple announces record Q4 earnings",
+      "iPhone 15 sales exceed expectations",
+      "Strong services revenue growth continues"
+    ]
+  },
+  {
+    "id": "TSLA",
+    "name": "Tesla Inc.",
+    "symbol": "TSLA",
+    "category": "stocks",
+    "price": 248.90,
+    "change": -5.67,
+    "changePercent": -2.23,
+    "volume": 89234500,
+    "volatility": 0.78,
+    "sentiment": "bearish",
+    "rsi": 45.2,
+    "macd": -0.89,
+    "sma50": 255.30,
+    "sma200": 240.60,
+    "news": [
+      "Tesla faces production challenges",
+      "EV market competition intensifies",
+      "Cybertruck delivery updates delayed"
+    ]
+  },
+  {
+    "id": "NVDA",
+    "name": "NVIDIA Corporation",
+    "symbol": "NVDA",
+    "category": "stocks",
+    "price": 875.45,
+    "change": 12.34,
+    "changePercent": 1.43,
+    "volume": 34567800,
+    "volatility": 0.65,
+    "sentiment": "bullish",
+    "rsi": 72.8,
+    "macd": 2.15,
+    "sma50": 860.20,
+    "sma200": 820.15,
+    "news": [
+      "AI chip demand remains strong",
+      "Data center revenue hits new high",
+      "Partnership with major cloud providers"
+    ]
+  },
+  {
+    "id": "BTC",
+    "name": "Bitcoin",
+    "symbol": "BTC/USD",
+    "category": "crypto",
+    "price": 67890.50,
+    "change": 1234.75,
+    "changePercent": 1.85,
+    "volume": 12345678900,
+    "volatility": 1.25,
+    "sentiment": "bullish",
+    "rsi": 65.4,
+    "macd": 456.78,
+    "sma50": 65200.30,
+    "sma200": 58900.80,
+    "news": [
+      "Bitcoin ETF approval drives adoption",
+      "Institutional investment increases",
+      "Mining difficulty reaches new high"
+    ]
+  },
+  {
+    "id": "ETH",
+    "name": "Ethereum",
+    "symbol": "ETH/USD",
+    "category": "crypto",
+    "price": 3456.78,
+    "change": -89.23,
+    "changePercent": -2.52,
+    "volume": 8765432100,
+    "volatility": 1.15,
+    "sentiment": "bearish",
+    "rsi": 42.1,
+    "macd": -23.45,
+    "sma50": 3520.15,
+    "sma200": 3280.90,
+    "news": [
+      "Ethereum 2.0 staking rewards decline",
+      "DeFi activity shows mixed signals",
+      "Gas fees remain elevated"
+    ]
+  },
+  {
+    "id": "SOL",
+    "name": "Solana",
+    "symbol": "SOL/USD",
+    "category": "crypto",
+    "price": 134.56,
+    "change": 8.92,
+    "changePercent": 7.10,
+    "volume": 2345678900,
+    "volatility": 1.45,
+    "sentiment": "bullish",
+    "rsi": 75.3,
+    "macd": 3.21,
+    "sma50": 125.80,
+    "sma200": 110.45,
+    "news": [
+      "Solana ecosystem growth accelerates",
+      "New DeFi protocols launch",
+      "Network upgrades improve performance"
+    ]
+  },
+  {
+    "id": "EURUSD",
+    "name": "Euro / US Dollar",
+    "symbol": "EUR/USD",
+    "category": "forex",
+    "price": 1.0856,
+    "change": 0.0023,
+    "changePercent": 0.21,
+    "volume": 987654321,
+    "volatility": 0.35,
+    "sentiment": "bullish",
+    "rsi": 58.7,
+    "macd": 0.0012,
+    "sma50": 1.0840,
+    "sma200": 1.0820,
+    "news": [
+      "ECB maintains hawkish stance",
+      "Eurozone inflation shows signs of cooling",
+      "US dollar strength moderates"
+    ]
+  },
+  {
+    "id": "GBPJPY",
+    "name": "British Pound / Japanese Yen",
+    "symbol": "GBP/JPY",
+    "category": "forex",
+    "price": 184.25,
+    "change": -1.45,
+    "changePercent": -0.78,
+    "volume": 456789123,
+    "volatility": 0.58,
+    "sentiment": "bearish",
+    "rsi": 38.2,
+    "macd": -0.85,
+    "sma50": 186.30,
+    "sma200": 182.15,
+    "news": [
+      "Bank of England policy uncertainty",
+      "UK economic data disappoints",
+      "Yen strengthens amid risk-off sentiment"
+    ]
+  },
+  {
+    "id": "USDCAD",
+    "name": "US Dollar / Canadian Dollar",
+    "symbol": "USD/CAD",
+    "category": "forex",
+    "price": 1.3672,
+    "change": 0.0034,
+    "changePercent": 0.25,
+    "volume": 654321987,
+    "volatility": 0.42,
+    "sentiment": "bullish",
+    "rsi": 62.8,
+    "macd": 0.0018,
+    "sma50": 1.3650,
+    "sma200": 1.3580,
+    "news": [
+      "Oil prices support Canadian dollar",
+      "Federal Reserve policy affects USD strength",
+      "Trade relations remain stable"
+    ]
+  }
+]

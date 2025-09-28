@@ -1,52 +1,165 @@
-import { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import mockAssets from "./data/mockAssets.json";
+import { useScoreEngine } from "./hooks/useScoreEngine";
+import ScoreCard from "./components/ScoreCard";
+import ScannerTab from "./components/ScannerTab";
 
 function App() {
+  const [selectedAsset, setSelectedAsset] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const scoreData = useScoreEngine(selectedAsset);
+
+  useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => {
+      setSelectedAsset(mockAssets[0]); // Default to first asset
+      setIsLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleAssetSelect = (asset) => {
+    setSelectedAsset(asset);
+  };
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-gray-950 flex items-center justify-center">
+        <div className="text-center" data-testid="loading-screen">
+          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-yellow-400 mx-auto mb-4"></div>
+          <h2 className="text-2xl font-bold text-white mb-2">BetItUp</h2>
+          <p className="text-gray-400">Bet Smarter. Win Bigger.</p>
+          <p className="text-sm text-gray-500 mt-2">Loading market analysis...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <div className="min-h-screen bg-gray-950 text-white">
+      {/* Header */}
+      <header className="bg-gray-900 border-b border-gray-800 px-6 py-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <div className="w-10 h-10 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center font-bold text-gray-900" data-testid="app-logo">
+              B
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-white" data-testid="app-title">BetItUp</h1>
+              <p className="text-sm text-gray-400" data-testid="app-tagline">Bet Smarter. Win Bigger.</p>
+            </div>
+          </div>
+          
+          <div className="flex items-center space-x-4">
+            <div className="px-3 py-1 bg-green-900 text-green-300 rounded-full text-sm font-medium" data-testid="market-status">
+              ● Markets Open
+            </div>
+            <div className="text-right">
+              <p className="text-sm text-gray-400">Analysis Mode</p>
+              <p className="text-xs text-yellow-400 font-medium">No Trading • Research Only</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-6 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          {/* Asset Scanner */}
+          <div className="lg:col-span-1">
+            <div className="mb-6">
+              <h2 className="text-xl font-bold text-white mb-2" data-testid="scanner-title">Asset Scanner</h2>
+              <p className="text-gray-400 text-sm">Select an asset to analyze</p>
+            </div>
+            <ScannerTab
+              assets={mockAssets}
+              onAssetSelect={handleAssetSelect}
+              selectedAsset={selectedAsset}
+            />
+          </div>
+
+          {/* Score Analysis */}
+          <div className="lg:col-span-2">
+            <div className="mb-6">
+              <h2 className="text-xl font-bold text-white mb-2" data-testid="analysis-title">Analysis Dashboard</h2>
+              <p className="text-gray-400 text-sm">AI-powered financial analysis and scoring</p>
+            </div>
+            
+            {selectedAsset && scoreData ? (
+              <div className="space-y-6">
+                <ScoreCard asset={selectedAsset} scoreData={scoreData} />
+                
+                {/* Quick Stats */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
+                    <p className="text-gray-400 text-sm mb-1">SMA 50</p>
+                    <p className="text-xl font-bold text-white" data-testid="sma50-value">
+                      ${selectedAsset.sma50.toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
+                    <p className="text-gray-400 text-sm mb-1">SMA 200</p>
+                    <p className="text-xl font-bold text-white" data-testid="sma200-value">
+                      ${selectedAsset.sma200.toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
+                    <p className="text-gray-400 text-sm mb-1">24h Volume</p>
+                    <p className="text-xl font-bold text-white" data-testid="volume-value">
+                      {(selectedAsset.volume / 1000000).toFixed(1)}M
+                    </p>
+                  </div>
+                  <div className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-center">
+                    <p className="text-gray-400 text-sm mb-1">Volatility</p>
+                    <p className="text-xl font-bold text-white" data-testid="volatility-value">
+                      {selectedAsset.volatility.toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+
+                {/* News Section */}
+                <div className="bg-gray-900 border border-gray-700 rounded-lg p-6">
+                  <h3 className="text-lg font-bold text-white mb-4" data-testid="news-title">
+                    Recent Headlines
+                  </h3>
+                  <div className="space-y-3">
+                    {selectedAsset.news.map((headline, index) => (
+                      <div key={index} className="flex items-start space-x-3 p-3 bg-gray-800 rounded-lg">
+                        <div className={`w-2 h-2 rounded-full mt-2 ${
+                          selectedAsset.sentiment === 'bullish' ? 'bg-green-400' : 
+                          selectedAsset.sentiment === 'bearish' ? 'bg-red-400' : 'bg-yellow-400'
+                        }`}></div>
+                        <p className="text-gray-300 text-sm flex-1" data-testid={`news-item-${index}`}>
+                          {headline}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <p className="text-gray-400">Select an asset to view analysis</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 border-t border-gray-800 px-6 py-4 mt-12">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-gray-400 text-sm">
+            BetItUp Analysis Platform • Research Only • No Trading Functionality
+          </p>
+          <p className="text-xs text-gray-500 mt-1">
+            Data is simulated for demonstration purposes
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
