@@ -11,8 +11,7 @@ const ScoreCard = ({ asset, scoreData }) => {
     );
   }
 
-  const changeColor = asset.change >= 0 ? 'text-green-400' : 'text-red-400';
-  const changeIcon = asset.change >= 0 ? '↗' : '↘';
+  // Color coding based on sentiment instead of price change
 
   return (
     <div className="bg-gray-900 border border-gray-700 rounded-lg p-6 hover:border-yellow-400 transition-all duration-300" data-testid={`score-card-${asset.id}`}>
