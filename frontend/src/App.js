@@ -6,7 +6,7 @@ import ScoreCard from "./components/ScoreCard";
 import ScannerTab from "./components/ScannerTab";
 import ChartModule from "./components/ChartModule";
 import SentimentOverlay from "./components/SentimentOverlay";
-import TradePanel from "./components/TradePanel";
+import ForensicsPanel from "./components/TradePanel";
 import LoadingSpinner from "./components/LoadingSpinner";
 
 function App() {
