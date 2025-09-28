@@ -242,13 +242,13 @@ const PriceChart = ({ data, asset }) => {
 // Generate mock chart data for visualization
 const generateMockChartData = (asset) => {
   const points = [];
-  let basePrice = asset.price;
+  let baseValue = asset.rsi;
   
   for (let i = 0; i < 30; i++) {
-    const change = (Math.random() - 0.5) * asset.volatility * 0.1;
-    basePrice += change;
+    const change = (Math.random() - 0.5) * asset.volatility * 10;
+    baseValue = Math.max(0, Math.min(100, baseValue + change));
     points.push({
-      price: basePrice,
+      value: baseValue,
       change: change,
       height: Math.random() * 80 + 20,
       volume: Math.random() * asset.volume * 0.5
