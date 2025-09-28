@@ -4,9 +4,9 @@ const ScannerTab = ({ assets, onAssetSelect, selectedAsset }) => {
   const [activeCategory, setActiveCategory] = useState('stocks');
   
   const categories = [
-    { id: 'stocks', name: 'Stocks', icon: '📈' },
-    { id: 'crypto', name: 'Crypto', icon: '₿' },
-    { id: 'forex', name: 'Forex', icon: '💱' }
+    { id: 'stocks', name: 'Equity', icon: '📈' },
+    { id: 'crypto', name: 'Digital', icon: '💎' },
+    { id: 'forex', name: 'Currency', icon: '💱' }
   ];
 
   const filteredAssets = assets.filter(asset => asset.category === activeCategory);
