@@ -11,7 +11,15 @@ import TradePanel from "./components/TradePanel";
 function App() {
   const [selectedAsset, setSelectedAsset] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [activeView, setActiveView] = useState('dashboard');
   const scoreData = useScoreEngine(selectedAsset);
+
+  const viewOptions = [
+    { id: 'dashboard', name: 'Dashboard', icon: '📊' },
+    { id: 'charts', name: 'Charts', icon: '📈' },
+    { id: 'sentiment', name: 'Sentiment', icon: '🎯' },
+    { id: 'trading', name: 'Trading', icon: '⚡' }
+  ];
 
   useEffect(() => {
     // Simulate loading
